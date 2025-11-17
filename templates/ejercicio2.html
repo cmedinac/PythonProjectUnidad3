@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+
+    <!-- Importar CSS global -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Ejercicio 2</h2>
+        <p>Ingrese 3 nombres diferentes:</p>
+
+        <!-- Formulario -->
+        <form method="POST">
+            <input type="text" name="nombre1" placeholder="Nombre 1">
+            <input type="text" name="nombre2" placeholder="Nombre 2">
+            <input type="text" name="nombre3" placeholder="Nombre 3">
+
+            <button class="btn" type="submit">Enviar</button>
+        </form>
+
+        <!-- Mostrar mensajes -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if resultado %}
+            <p class="success">{{ resultado }}</p>
+        {% endif %}
+
+        <a class="back" href="/">⬅ Volver al inicio</a>
+    </div>
+
+</body>
+</html>

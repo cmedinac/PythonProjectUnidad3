@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+
+    <!-- Importar CSS global -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Formulario de Notas</h2>
+        <p>Ingrese las 3 notas y el porcentaje de asistencia:</p>
+
+        <!-- Formulario -->
+        <form method="POST">
+            <input type="number" name="nota1" step="any" placeholder="Nota 1 (10 - 70)">
+            <input type="number" name="nota2" step="any" placeholder="Nota 2 (10 - 70)">
+            <input type="number" name="nota3" step="any" placeholder="Nota 3 (10 - 70)">
+            <input type="number" name="asistencia" step="any" placeholder="Asistencia (%)">
+
+            <button class="btn" type="submit">Calcular</button>
+        </form>
+
+        <!-- Mostrar mensajes -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if resultado %}
+            <p class="success">{{ resultado }}</p>
+        {% endif %}
+
+        <a class="back" href="/">⬅ Volver al inicio</a>
+    </div>
+
+</body>
+</html>
